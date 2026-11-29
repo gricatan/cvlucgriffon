@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EVE Toolkit — Luc Griffon</title>
+  <title>EVE Toolkit | Luc Griffon</title>
   <meta name="description" content="EVE Toolkit : trading, fitting, fabrication et annuaire de corporations pour EVE Online, sur l'API ESI. Python, aiohttp, 1,5 million d'ordres de marché.">
   <meta name="theme-color" content="#100f0d">
   <script>(function(){try{var t=localStorage.getItem('lg-theme');if(t!=='day'&&t!=='night')t=matchMedia('(prefers-color-scheme: light)').matches?'day':'night';document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
@@ -19,7 +19,7 @@
 
 <nav class="pj-nav">
   <a class="pj-back" href="../index.html#realisations">&larr; Réalisations</a>
-  <span class="nav-id"><strong>Luc Griffon</strong> — EVE Toolkit</span>
+  <span class="nav-id"><strong>Luc Griffon</strong> · EVE Toolkit</span>
   <div class="nav-right">
     <button class="theme-toggle" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Mode jour / nuit" title="Mode jour / nuit">
       <svg class="tt-ico tt-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -33,14 +33,14 @@
 <header>
 <p class="pj-kicker r in">Projet technique · En ligne · Mon plus gros projet</p>
 <h1 class="pj-title r in r-d1">EVE<br><em>Toolkit</em></h1>
-<p class="pj-lead r in r-d2">Outils de calcul pour EVE Online <strong>branchés sur le personnage du joueur</strong> : trading classé à l'<strong>ISK/heure réellement encaissable</strong>, achat/vente, fitting, fabrication, itinéraires évitant les zones de kills, assistant IA, plus un annuaire de corporations qui recrutent.</p>
+<p class="pj-lead r in r-d2">Outils de calcul pour EVE Online branchés sur le personnage du joueur : trading classé à l'ISK/heure réellement encaissable, achat/vente, fitting, fabrication, itinéraires évitant les zones de kills, assistant IA, plus un annuaire de corporations qui recrutent.</p>
 <div class="pj-tags r in r-d2"><span class="tag">Python</span><span class="tag">aiohttp</span><span class="tag">SQLite</span><span class="tag">NumPy</span><span class="tag">API ESI</span><span class="tag">OAuth2 / SSO</span><span class="tag">Discord</span><span class="tag">Caddy</span><span class="tag">Proxmox (LXC)</span></div>
 <div class="pj-actions r in r-d3"><a class="btn btn-fill" href="https://eve-toolkit.com/" target="_blank" rel="noopener">eve-toolkit.com</a><a class="btn btn-outline" href="https://eve-toolkit.com/annuaire" target="_blank" rel="noopener">Annuaire</a><a class="btn btn-outline" href="https://eve-toolkit.com/carte" target="_blank" rel="noopener">Carte des kills</a></div>
 <div class="pj-stats r in r-d3"><div class="pj-stat"><b>1,58 M</b><span>Ordres de marché</span></div><div class="pj-stat"><b>68/68</b><span>Régions lues</span></div><div class="pj-stat"><b>~800</b><span>Corporations listées</span></div><div class="pj-stat"><b>52 000</b><span>Lignes de Python</span></div><div class="pj-stat"><b>1 mois</b><span>Premier commit → v2</span></div></div>
 </header>
 <section class="pj-sec r">
 <h2 class="pj-h2"><i>01</i>Principe</h2>
-<p class="pj-intro">Né comme bot de corporation (SSO, tickets, remboursements), devenu un site ouvert à tous les pilotes. Règle fondatrice : <strong>aucune valeur en dur</strong> — prix, identifiants, statistiques viennent de la source (ESI, SDE), sinon « — ».</p>
+<p class="pj-intro">Né comme bot de corporation (SSO, tickets, remboursements), devenu un site ouvert à tous les pilotes. Règle fondatrice : aucune valeur en dur. Prix, identifiants et statistiques viennent de la source (ESI, SDE), sinon le site affiche un tiret.</p>
 <div class="pj-split"><div class="pj-live"><div class="lv-h">En ce moment · 29 nov. 2026</div><div class="lv-g"><div><small>Ordres de marché suivis</small><b>1 580 772</b></div><div><small>Stations et structures</small><b>5 188</b></div><div><small>Régions lues</small><b>68 <em>/ 68</em></b></div><div><small>Âge moyen des prix</small><b>4 min 49 s</b></div></div><p class="lv-f">Chiffres affichés par le collecteur sur eve-toolkit.com.</p></div><div></div></div>
 </section>
 <section class="pj-sec r">
@@ -50,18 +50,18 @@
 </section>
 <section class="pj-sec r">
 <h2 class="pj-h2"><i>03</i>Le moteur de trading</h2>
-<p class="pj-intro">Un écart de prix n'est pas un profit. Quatre corrections séparent la marge affichée de la marge encaissée.</p>
+<p class="pj-intro">Entre l'écart de prix affiché et le profit encaissé, quatre corrections s'imposent.</p>
 <div class="pj-split" style="grid-template-columns:1fr 1fr"><div class="pj-grid"><div class="pj-card"><h3><span class="ic">1</span>Profondeur de carnet</h3><p>Coût réel de la quantité visée en descendant le carnet ordre par ordre.</p></div><div class="pj-card"><h3><span class="ic">2</span>Remplissage de soute</h3><p>Meilleur <em>chargement</em>, pas meilleur objet : sac à dos glouton sur profit/m³ et profit/ISK.</p></div><div class="pj-card"><h3><span class="ic">3</span>Liquidité</h3><p>Quantités plafonnées au volume réellement échangé par jour.</p></div><div class="pj-card"><h3><span class="ic">4</span>Temps réel de trajet</h3><p>Modèle de warp (accélération, croisière, décélération), alignement, portes, temps en station.</p></div></div><figure class="pj-fig"><svg viewBox="0 0 620 340" role="img" aria-label="Schéma : descendre un carnet d'ordres"><title>Schéma : descendre un carnet d'ordres</title><defs><marker id="ahc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g transform="translate(0,8)"><text class="dg-l" x="0" y="14" text-anchor="start">PRIX D'ACHAT (ISK) →</text><rect class="dg-mint" x="0" y="40" width="110" height="40" rx="3"/><text class="dg-s" x="122" y="65" text-anchor="start">1 unité · 100</text><rect class="dg-mint" x="0" y="92" width="150" height="40" rx="3"/><text class="dg-s" x="162" y="117" text-anchor="start">5 · 104</text><rect class="dg-mint" x="0" y="144" width="230" height="40" rx="3"/><text class="dg-s" x="242" y="169" text-anchor="start">12 · 109</text><rect class="dg-acc" x="0" y="196" width="340" height="40" rx="3"/><text class="dg-s" x="352" y="221" text-anchor="start">40 · 118</text><rect class="dg-acc" x="0" y="248" width="420" height="40" rx="3"/><text class="dg-s" x="432" y="273" text-anchor="start">90 · 131</text><line class="dg-line acc dash" x1="0" y1="304" x2="560" y2="304"/><text class="dg-l" x="0" y="326" text-anchor="start">Le « meilleur prix » ne vaut que pour 1 unité : le coût réel se calcule en descendant le carnet.</text></g></svg><figcaption>Schéma illustratif.</figcaption></figure></div>
 </section>
 <section class="pj-sec r">
 <h2 class="pj-h2"><i>04</i>Défis techniques</h2>
-<div class="pj-steps"><div class="pj-step"><span class="when">Quotas &amp; cache</span><h3>Respecter l'API sans la saturer</h3><p>Cache serveur de 300 s, aucun temps réel. Pages demandées avec leur <code>ETag</code> (un <code>304</code> coûte 1 jeton au lieu de 2). <strong>Échéance propre à chaque région</strong> : tout recharger d'un coup produisait en production un cycle complet toutes les 38 s, au-delà du quota.</p></div><div class="pj-step"><span class="when">Calcul</span><h3>Recalculer un vaisseau équipé</h3><p>L'API ne donne pas les statistiques d'un vaisseau équipé : on les recalcule (modules, rigs, compétences, implants, ordre des opérateurs, pénalité d'empilement). Vérifié contre un Sigil réel.</p></div><div class="pj-step"><span class="when">Trajets</span><h3>Des durées crédibles</h3><p>Itinéraires sur la vraie géométrie des portes, un waypoint par système pour que la durée annoncée soit celle du trajet, pénalité des portes à kills récents, correction personnelle après quelques retours.</p></div><div class="pj-step"><span class="when">Sécurité</span><h3>SSO sans faille CSRF</h3><p><code>state</code> = nonce serveur imprévisible, à usage unique, expirant en 15 min (pas un identifiant Discord devinable). Droits revérifiés à l'ESI, détection des contournements, suspensions automatiques.</p></div><div class="pj-step"><span class="when">Annuaire</span><h3>~800 corporations, relues toutes les 30 min</h3><p>Forums EVE (5 langues), offres Freelance et fiches du jeu, traduction automatique, bot de recrutement Discord avec ticket privé et fiche de risque pour les recruteurs.</p></div></div>
+<div class="pj-steps"><div class="pj-step"><span class="when">Quotas &amp; cache</span><h3>Respecter l'API sans la saturer</h3><p>Cache serveur de 300 s, aucun temps réel. Pages demandées avec leur <code>ETag</code> (un <code>304</code> coûte 1 jeton au lieu de 2). Échéance propre à chaque région : tout recharger d'un coup produisait en production un cycle complet toutes les 38 s, au-delà du quota.</p></div><div class="pj-step"><span class="when">Calcul</span><h3>Recalculer un vaisseau équipé</h3><p>L'API ne donne pas les statistiques d'un vaisseau équipé : on les recalcule (modules, rigs, compétences, implants, ordre des opérateurs, pénalité d'empilement). Vérifié contre un Sigil réel.</p></div><div class="pj-step"><span class="when">Trajets</span><h3>Des durées crédibles</h3><p>Itinéraires sur la vraie géométrie des portes, un waypoint par système pour que la durée annoncée soit celle du trajet, pénalité des portes à kills récents, correction personnelle après quelques retours.</p></div><div class="pj-step"><span class="when">Sécurité</span><h3>SSO sans faille CSRF</h3><p><code>state</code> = nonce serveur imprévisible, à usage unique, expirant en 15 min (pas un identifiant Discord devinable). Droits revérifiés à l'ESI, détection des contournements, suspensions automatiques.</p></div><div class="pj-step"><span class="when">Annuaire</span><h3>~800 corporations, relues toutes les 30 min</h3><p>Forums EVE (5 langues), offres Freelance et fiches du jeu, traduction automatique, bot de recrutement Discord avec ticket privé et fiche de risque pour les recruteurs.</p></div></div>
 </section>
 <section class="pj-sec r">
 <h2 class="pj-h2"><i>05</i>Chronologie</h2>
 <div class="pj-steps"><div class="pj-step"><span class="when">27 oct.</span><h3>Premier commit</h3><p>Bot de corporation : SSO, tickets, SRP, rachat.</p></div><div class="pj-step"><span class="when">5 nov.</span><h3>Tout l'univers</h3><p>Trading sur toutes les stations et tous les ordres.</p></div><div class="pj-step"><span class="when">17 nov.</span><h3>Packs et paiement en ISK</h3><p></p></div><div class="pj-step"><span class="when">21–23 nov.</span><h3>Interface v2, assistant IA, annuaire</h3><p></p></div><div class="pj-step"><span class="when">24–27 nov.</span><h3>Fabrication, panneau de corporation</h3><p></p></div></div>
 </section>
-<p class="pj-note r"><strong>Code privé.</strong> Chiffres relevés sur le site et dans le dépôt le 29 novembre 2026. Code présentable en entretien.</p>
+<p class="pj-note r">Code privé. Chiffres relevés sur le site et dans le dépôt le 29 novembre 2026. Code présentable en entretien.</p>
 
 <div class="pj-pager">
   <a href="devhub.html"><small>&larr; Précédent</small><b>DevHub Community</b></a>
