@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hébergement de bots Discord — Luc Griffon</title>
+  <title>Hébergement de bots Discord | Luc Griffon</title>
   <meta name="description" content="Plateforme d'hébergement de bots Discord : panel Django, OAuth2 PKCE, secrets chiffrés, conteneurs isolés par gVisor, abonnement relié au site.">
   <meta name="theme-color" content="#100f0d">
   <script>(function(){try{var t=localStorage.getItem('lg-theme');if(t!=='day'&&t!=='night')t=matchMedia('(prefers-color-scheme: light)').matches?'day':'night';document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
@@ -19,7 +19,7 @@
 
 <nav class="pj-nav">
   <a class="pj-back" href="../index.html#realisations">&larr; Réalisations</a>
-  <span class="nav-id"><strong>Luc Griffon</strong> — Hébergement de bots</span>
+  <span class="nav-id"><strong>Luc Griffon</strong> · Hébergement de bots</span>
   <div class="nav-right">
     <button class="theme-toggle" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Mode jour / nuit" title="Mode jour / nuit">
       <svg class="tt-ico tt-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -33,9 +33,9 @@
 <header>
 <p class="pj-kicker r in">Plateforme · Infrastructure · Code privé</p>
 <h1 class="pj-title r in r-d1">Hébergement<br><em>de bots</em></h1>
-<p class="pj-lead r in r-d2">Plateforme pour <strong>héberger les bots Discord des membres</strong> : panel web, worker isolé qui exécute du code tiers, abonnement relié au site (XP et shop). La question de fond : exécuter un code qu'on n'a pas écrit sans lui donner autre chose que ce dont un bot a besoin.</p>
+<p class="pj-lead r in r-d2">Plateforme pour héberger les bots Discord des membres : panel web, worker isolé qui exécute du code tiers, abonnement relié au site (XP et shop). La question de fond : exécuter un code qu'on n'a pas écrit sans lui donner autre chose que ce dont un bot a besoin.</p>
 <div class="pj-tags r in r-d2"><span class="tag">Python</span><span class="tag">Django 5.2</span><span class="tag">OAuth2 · PKCE</span><span class="tag">Proxmox</span><span class="tag">Docker</span><span class="tag">gVisor</span><span class="tag">mTLS</span><span class="tag">Caddy</span><span class="tag">iptables</span></div>
-<div class="pj-actions r in r-d3"><a class="btn btn-outline" href="devhub.html#deploiement">Écosystème DevHub</a><a class="btn btn-outline" href="algo-battle.html">algo-battle</a></div>
+<div class="pj-actions r in r-d3"><a class="btn btn-outline" href="devhub.html#deploiement">Projet DevHub</a><a class="btn btn-outline" href="algo-battle.html">algo-battle</a></div>
 <div class="pj-stats r in r-d3"><div class="pj-stat"><b>mTLS</b><span>Panel → worker</span></div><div class="pj-stat"><b>HMAC</b><span>Lien avec le site</span></div><div class="pj-stat"><b>2</b><span>Profils réseau</span></div></div>
 </header>
 <section class="pj-sec r">
@@ -48,8 +48,8 @@
 </section>
 <section class="pj-sec r">
 <h2 class="pj-h2"><i>03</i>Un profil réseau par plan</h2>
-<p class="pj-intro">Le shop vend un plan pour héberger un bot <strong>algo-battle</strong>. Ouvert avant l'hébergement de bots Discord, il aurait servi à héberger n'importe quel bot : d'où un profil restreint.</p>
-<ul class="pj-bul"><li>Le panel choisit le profil selon le plan et le transmet au worker.</li><li>Réseau Docker dédié, <strong>sans DNS</strong>, deux noms écrits en dur ; <code>iptables</code> (<code>DOCKER-USER</code>) refuse tout sauf le TCP 443 vers le site, règles reposées au démarrage par un service.</li><li>L'installation des dépendances se fait avec internet ; seul le bot en marche est restreint.</li><li>Un membre qui a aussi un plan Discord garde le réseau libre (le site renvoie son plan le plus généreux).</li></ul>
+<p class="pj-intro">Le shop vend un plan pour héberger un bot algo-battle. Ouvert avant l'hébergement de bots Discord, il aurait servi à héberger n'importe quel bot : d'où un profil restreint.</p>
+<ul class="pj-bul"><li>Le panel choisit le profil selon le plan et le transmet au worker.</li><li>Réseau Docker dédié, sans DNS, deux noms écrits en dur ; <code>iptables</code> (<code>DOCKER-USER</code>) refuse tout sauf le TCP 443 vers le site, règles reposées au démarrage par un service.</li><li>L'installation des dépendances se fait avec internet ; seul le bot en marche est restreint.</li><li>Un membre qui a aussi un plan Discord garde le réseau libre (le site renvoie son plan le plus généreux).</li></ul>
 </section>
 
 
