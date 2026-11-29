@@ -158,3 +158,16 @@
   .pdf-card { padding: 26px 22px; }
   footer { padding-bottom: 80px; }
 }
+
+/* ═══ contraste : menu du haut et textes secondaires plus lisibles ═══ */
+:root[data-theme="night"] { --text3: #8a8478; }
+:root[data-theme="day"] { --text3: #6a5f4d; }
+.tab-btn { color: var(--text2); font-weight: 500; }
+.tab-btn:hover { color: var(--text); background: color-mix(in srgb, var(--text) 8%, transparent); }
+.tab-btn.active, .tab-btn[aria-selected="true"] { color: #fff; }
+:root[data-theme="night"] .tabs { background: #1d1a16; border-color: var(--rule2); }
+:root[data-theme="day"] .tabs { background: #e2d7c0; border-color: var(--rule2); }
+.nav-id { color: var(--text2); }
+:root[data-theme="day"] .tab-btn { color: #574d3e; }
+:root[data-theme="day"] .tab-btn.active, :root[data-theme="day"] .tab-btn[aria-selected="true"] { color: #fff; }
+:root[data-theme="night"] .tab-btn.active, :root[data-theme="night"] .tab-btn[aria-selected="true"] { background: #c4481e; }
