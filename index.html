@@ -5,807 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Luc Griffon — Dev Python × Menuisier BM</title>
   <meta name="description" content="Portfolio de Luc Griffon — développeur Python back / automatisation, fondateur de DevHub Community, menuisier BM. En recherche d'alternance BTS SIO SLAM.">
+  <meta name="theme-color" content="#100f0d">
+  <script>(function(){try{var t=localStorage.getItem('lg-theme');if(t!=='day'&&t!=='night')t=matchMedia('(prefers-color-scheme: light)').matches?'day':'night';document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,300..500&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-  <style>
-    /* ═══════════════════════════════════════════
-       TOKENS — thèmes jour / nuit
-    ═══════════════════════════════════════════ */
-    :root {
-      --serif:   'Fraunces', Georgia, serif;
-      --sans:    'DM Sans', system-ui, sans-serif;
-      --mono:    'JetBrains Mono', monospace;
-      --maxw:    1100px;
-      --pad:     52px;
-      --trans:   0.6s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    /* ——— NUIT (défaut) — charte d'origine ——— */
-    :root[data-theme="night"] {
-      --bg:      #100f0d;
-      --bg1:     #181612;
-      --bg2:     #1f1d19;
-      --panel:   rgba(16,15,13,0.82);
-      --text:    #ece8df;
-      --text2:   #9b968c;
-      --text3:   #56524b;
-      --rule:    #272420;
-      --rule2:   #34302a;
-      --orange:  #e05c2a;
-      --orange2: #f07848;
-      --mint:    #00c4a0;
-      --wood:    #b5713c;
-      --grid-op: 0.5;
-      /* orbe / lumière */
-      --orb-rot:    145deg;
-      --orb-op:     0.85;
-      --orb-bright: 1;
-    }
-
-    /* ——— JOUR — même style éditorial, en clair ——— */
-    :root[data-theme="day"] {
-      --bg:      #f1e8d9;
-      --bg1:     #e9dfcc;
-      --bg2:     #dfd3ba;
-      --panel:   rgba(244,238,228,0.85);
-      --text:    #2a241c;
-      --text2:   #6a6051;
-      --text3:   #a89b84;
-      --rule:    #ddd0bb;
-      --rule2:   #cdbfa4;
-      --orange:  #bd4620;
-      --orange2: #d65e2c;
-      --mint:    #0a8f79;
-      --wood:    #99592a;
-      --grid-op: 0.35;
-      /* orbe / lumière — plus haut, plus lumineux */
-      --orb-rot:    12deg;
-      --orb-op:     1;
-      --orb-bright: 1.25;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { font-size: 16px; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--sans);
-      line-height: 1.6;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-      transition: background var(--trans), color var(--trans);
-    }
-
-    /* grain — constant, comme avant */
-    body::after {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.028'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 9999;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    /* ═══════════════════════════════════════════
-       ORBE — lumière ambrée en orbite (le "tour")
-       Nuit : basse à droite, tamisée.
-       Jour : monte en haut, plus lumineuse.
-    ═══════════════════════════════════════════ */
-    #orb-wrap {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-      perspective: 1000px;
-      transform: translate(var(--pmx, 0px), var(--pmy, 0px));
-      transition: transform 0.25s ease-out;
-    }
-    .orb-pivot {
-      position: absolute;
-      left: 50%; top: 50%;
-      width: 0; height: 0;
-      will-change: transform;
-    }
-    .orb-arm {
-      position: absolute;
-      left: 0; top: 0;
-      transform: translate(-50%, -50%) translateY(-56vh);
-    }
-    #orb {
-      position: absolute;
-      left: 0; top: 0;
-      width: 460px; height: 460px;
-      margin: -230px 0 0 -230px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 38% 36%,
-        rgba(255, 190, 110, 0.50) 0%,
-        rgba(224, 92, 42, 0.30) 34%,
-        rgba(180, 60, 20, 0.12) 62%,
-        transparent 100%);
-      filter: blur(26px) brightness(var(--orb-bright));
-      opacity: var(--orb-op);
-      mix-blend-mode: screen;
-      transition: opacity var(--trans), filter var(--trans);
-    }
-    #orb::before {
-      content: '';
-      position: absolute;
-      inset: 32%;
-      border-radius: 50%;
-      background: radial-gradient(circle at 38% 36%,
-        rgba(255, 225, 170, 0.75) 0%,
-        rgba(255, 140, 60, 0.40) 42%,
-        transparent 72%);
-      filter: blur(10px);
-    }
-    /* trainée d'orbite discrète (arc) */
-    .orb-trail {
-      position: fixed;
-      left: 50%; top: 50%;
-      width: 112vh; height: 112vh;
-      margin: -56vh 0 0 -56vh;
-      border-radius: 50%;
-      border: 1px dashed var(--rule);
-      opacity: 0.22;
-      z-index: 0;
-      pointer-events: none;
-      -webkit-mask-image: radial-gradient(circle, transparent 47%, #000 48%, #000 52%, transparent 53%);
-      mask-image: radial-gradient(circle, transparent 47%, #000 48%, #000 52%, transparent 53%);
-    }
-
-    /* ═══════════════════════════════════════════
-       NAV — onglets
-    ═══════════════════════════════════════════ */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 200;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px 34px;
-      background: var(--panel);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--rule);
-      transition: background var(--trans), border-color var(--trans);
-    }
-    .nav-id {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--text2);
-      letter-spacing: 0.12em;
-      white-space: nowrap;
-    }
-    .nav-id strong { color: var(--text); font-weight: 500; }
-    .nav-right { display: flex; align-items: center; gap: 20px; }
-
-    .tabs {
-      display: flex;
-      gap: 4px;
-      list-style: none;
-      background: var(--bg1);
-      border: 1px solid var(--rule);
-      border-radius: 3px;
-      padding: 3px;
-    }
-    .tab-btn {
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--text3);
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      padding: 8px 15px;
-      border-radius: 2px;
-      cursor: pointer;
-      background: transparent;
-      border: none;
-      transition: color 0.2s, background 0.2s;
-      white-space: nowrap;
-    }
-    .tab-btn:hover { color: var(--text2); }
-    .tab-btn.active { color: #fff; background: var(--orange); }
-
-    /* ——— toggle verre jour/nuit ——— */
-    .theme-toggle {
-      position: relative;
-      width: 62px; height: 30px;
-      border-radius: 30px;
-      cursor: pointer;
-      border: 1px solid var(--rule2);
-      background: linear-gradient(180deg, rgba(0,0,0,0.25), rgba(255,255,255,0.05));
-      box-shadow: inset 0 2px 5px rgba(0,0,0,0.35);
-      flex-shrink: 0;
-      overflow: hidden;
-    }
-    .theme-toggle .tt-icons {
-      position: absolute; inset: 0;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 8px;
-      font-size: 12px;
-      pointer-events: none;
-    }
-    .theme-toggle .tt-knob {
-      position: absolute;
-      top: 3px; left: 3px;
-      width: 22px; height: 22px;
-      border-radius: 50%;
-      background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.35));
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      border: 1px solid rgba(255,255,255,0.6);
-      box-shadow: 0 3px 8px rgba(0,0,0,0.45), inset 0 1px 2px rgba(255,255,255,0.9);
-      transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 11px;
-    }
-    :root[data-theme="day"] .theme-toggle .tt-knob { transform: translateX(32px); }
-
-    /* ═══════════════════════════════════════════
-       BOUTONS — style atelier plat (comme l'origine)
-    ═══════════════════════════════════════════ */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 11px 22px;
-      border-radius: 2px;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: all 0.2s;
-      user-select: none;
-    }
-    .btn svg { width: 14px; height: 14px; flex-shrink: 0; }
-    .btn-fill {
-      background: var(--orange);
-      color: #fff;
-      border-color: var(--orange);
-    }
-    .btn-fill:hover {
-      background: var(--orange2);
-      border-color: var(--orange2);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(224,92,42,0.35);
-    }
-    .btn-outline {
-      background: transparent;
-      color: var(--text2);
-      border-color: var(--rule);
-    }
-    .btn-outline:hover {
-      border-color: var(--text3);
-      color: var(--text);
-      transform: translateY(-2px);
-    }
-    .btn-pdf-hero {
-      background: transparent;
-      color: var(--orange);
-      border-color: rgba(224,92,42,0.3);
-    }
-    .btn-pdf-hero:hover {
-      background: rgba(224,92,42,0.07);
-      border-color: var(--orange);
-      transform: translateY(-2px);
-    }
-
-    /* ═══════════════════════════════════════════
-       LAYOUT / ONGLETS
-    ═══════════════════════════════════════════ */
-    main { position: relative; z-index: 1; }
-    .panel { display: none; }
-    .panel.active { display: block; }
-
-    .section-inner {
-      max-width: var(--maxw);
-      margin: 0 auto;
-      padding: 150px var(--pad) 90px;
-      position: relative;
-    }
-
-    .eyebrow {
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--orange);
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      margin-bottom: 20px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .eyebrow::before {
-      content: '';
-      width: 5px; height: 5px;
-      background: var(--mint);
-      border-radius: 50%;
-      animation: blink 2.4s ease-in-out infinite;
-    }
-    @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.2;} }
-
-    .section-headline {
-      font-family: var(--serif);
-      font-style: italic;
-      font-variation-settings: 'opsz' 72;
-      font-weight: 700;
-      font-size: clamp(30px, 3.4vw, 50px);
-      line-height: 1.05;
-      letter-spacing: -0.025em;
-      color: var(--text);
-      margin-bottom: 44px;
-    }
-    .section-headline em { color: var(--orange); font-style: inherit; }
-
-    /* ═══════════════════════════════════════════
-       ACCUEIL — nom + citations en scroll
-    ═══════════════════════════════════════════ */
-    .home-name {
-      font-family: var(--serif);
-      font-style: italic;
-      font-variation-settings: 'opsz' 72;
-      font-weight: 800;
-      font-size: clamp(56px, 8vw, 104px);
-      line-height: 0.95;
-      letter-spacing: -0.02em;
-      margin-bottom: 24px;
-      color: var(--text);
-    }
-    .home-name .last {
-      color: transparent;
-      -webkit-text-stroke: 1.5px var(--orange);
-      filter: drop-shadow(0 0 20px rgba(224,92,42,0.3));
-    }
-    .home-role {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--text2);
-      letter-spacing: 0.06em;
-      margin-bottom: 84px;
-    }
-    .home-role span { color: var(--orange); }
-
-    .scroll-hint {
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--text3);
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      display: flex; align-items: center; gap: 10px;
-      margin-bottom: 90px;
-    }
-    .scroll-hint span {
-      display: inline-block;
-      animation: bob 1.8s ease-in-out infinite;
-    }
-    @keyframes bob { 0%,100%{transform:translateY(0);} 50%{transform:translateY(4px);} }
-
-    .quote-list {
-      display: flex;
-      flex-direction: column;
-      gap: 96px;
-      border-left: 2px solid var(--rule2);
-      padding-left: clamp(20px, 4vw, 44px);
-    }
-    .quote-block { max-width: 780px; }
-    .quote-theme {
-      font-family: var(--mono);
-      font-size: 14px;
-      color: var(--orange);
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      margin-bottom: 18px;
-      display: flex; align-items: center; gap: 14px;
-    }
-    .quote-theme::before {
-      content: attr(data-n);
-      font-family: var(--serif); font-style: italic; font-weight: 800;
-      font-size: 30px; color: var(--rule2);
-    }
-    .quote-text {
-      font-family: var(--serif);
-      font-style: italic;
-      font-weight: 500;
-      font-size: clamp(18px, 2.3vw, 28px);
-      line-height: 1.4;
-      letter-spacing: -0.01em;
-      color: var(--text);
-    }
-    .quote-text .hl { color: var(--orange); }
-    .quote-sub {
-      margin-top: 18px;
-      font-size: 13.5px;
-      color: var(--text2);
-      max-width: 520px;
-      line-height: 1.75;
-    }
-
-    .home-data {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0 40px;
-      margin-top: 100px;
-      padding-top: 32px;
-      border-top: 1px solid var(--rule);
-    }
-    .hd-item { padding: 6px 0; }
-    .hd-key { font-family: var(--mono); font-size: 9px; color: var(--text3); letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 4px; }
-    .hd-val { font-size: 13px; color: var(--text2); }
-    .hd-val a:hover { color: var(--orange); }
-
-    /* ═══════════════════════════════════════════
-       RÉALISATIONS
-    ═══════════════════════════════════════════ */
-    .flagship {
-      border: 1px solid var(--rule2);
-      border-radius: 6px;
-      padding: 38px 40px;
-      background: linear-gradient(180deg, var(--bg1), var(--bg));
-      margin-bottom: 40px;
-      position: relative;
-      overflow: hidden;
-    }
-    .flagship::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; width: 3px; height: 100%;
-      background: linear-gradient(180deg, var(--orange), transparent);
-    }
-    .flag-badge {
-      display: inline-block;
-      font-family: var(--mono);
-      font-size: 9px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--orange);
-      border: 1px solid rgba(224,92,42,0.35);
-      background: rgba(224,92,42,0.07);
-      padding: 4px 11px;
-      border-radius: 2px;
-      margin-bottom: 18px;
-    }
-    .flag-title {
-      font-family: var(--serif);
-      font-style: italic;
-      font-weight: 700;
-      font-size: 34px;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      margin-bottom: 8px;
-      display: flex; align-items: center; gap: 12px;
-    }
-    .flag-sub {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--text2);
-      letter-spacing: 0.05em;
-      margin-bottom: 22px;
-    }
-    .flag-desc {
-      font-size: 14px;
-      color: var(--text2);
-      line-height: 1.8;
-      max-width: 640px;
-      margin-bottom: 26px;
-    }
-    .flag-desc strong { color: var(--text); font-weight: 600; }
-
-    .flag-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 34px;
-      padding: 22px 0;
-      margin-bottom: 30px;
-      border-top: 1px solid var(--rule);
-      border-bottom: 1px solid var(--rule);
-    }
-    .fstat-big {
-      font-family: var(--serif);
-      font-style: italic;
-      font-weight: 800;
-      font-size: 40px;
-      line-height: 1;
-      color: var(--orange);
-      letter-spacing: -0.03em;
-      display: block;
-    }
-    .fstat-lbl { font-family: var(--mono); font-size: 9px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.16em; margin-top: 5px; display: block; }
-
-    .subproofs-title {
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--text3);
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-    }
-    .subproofs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-top: 18px;
-    }
-    .subproof {
-      border: 1px solid var(--rule);
-      border-radius: 4px;
-      padding: 18px 20px;
-      background: var(--bg);
-      transition: border-color 0.2s, transform 0.2s;
-    }
-    .subproof:hover { border-color: var(--orange); transform: translateY(-2px); }
-    .sp-name { font-weight: 600; font-size: 14px; color: var(--text); margin-bottom: 6px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .sp-name .mini {
-      font-family: var(--mono); font-size: 8px; letter-spacing: 0.14em; text-transform: uppercase;
-      color: var(--mint); border: 1px solid rgba(0,196,160,0.25); background: rgba(0,196,160,0.08);
-      padding: 2px 7px; border-radius: 2px;
-    }
-    .sp-desc { font-size: 12.5px; color: var(--text2); line-height: 1.6; }
-    .sp-link { font-family: var(--mono); font-size: 10px; color: var(--text3); letter-spacing: 0.08em; margin-top: 10px; display: inline-block; transition: color 0.2s; }
-    .sp-link:hover { color: var(--orange); }
-
-    /* cartes entièrement cliquables */
-    a.subproof, a.proj-card, a.card-sm { display: block; color: inherit; }
-    a.subproof:hover .sp-link, a.proj-card:hover .pc-link, a.card-sm:hover .cs-link { color: var(--orange); }
-
-    .proj-card {
-      border: 1px solid var(--rule);
-      border-radius: 6px;
-      padding: 30px 32px;
-      background: var(--bg1);
-      margin-bottom: 20px;
-      transition: border-color 0.2s;
-    }
-    .proj-card:hover { border-color: var(--rule2); }
-    .pc-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 12px; flex-wrap: wrap; }
-    .pc-name { font-family: var(--serif); font-style: italic; font-weight: 700; font-size: 24px; letter-spacing: -0.02em; color: var(--text); }
-    .pc-status {
-      font-family: var(--mono); font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase;
-      padding: 5px 11px; border-radius: 2px; white-space: nowrap;
-    }
-    .st-client { background: rgba(224,92,42,0.1); color: var(--orange); border: 1px solid rgba(224,92,42,0.25); }
-    .st-perso  { background: rgba(0,196,160,0.09); color: var(--mint); border: 1px solid rgba(0,196,160,0.22); }
-    .st-wip    { background: rgba(128,128,128,0.08); color: var(--text2); border: 1px solid var(--rule2); }
-    .pc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
-    .tag {
-      font-family: var(--mono); font-size: 10px; letter-spacing: 0.05em;
-      padding: 4px 10px; border-radius: 2px;
-      background: var(--bg2); color: var(--text2); border: 1px solid var(--rule);
-    }
-    .pc-desc { font-size: 13.5px; color: var(--text2); line-height: 1.75; max-width: 640px; }
-    .pc-desc strong { color: var(--text); font-weight: 600; }
-    .pc-links { display: flex; gap: 18px; margin-top: 18px; flex-wrap: wrap; }
-    .pc-link { font-family: var(--mono); font-size: 10px; color: var(--text3); letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
-    .pc-link:hover { color: var(--orange); }
-
-    .mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 8px; }
-    .card-sm { border: 1px solid var(--rule); border-radius: 5px; padding: 22px 24px; background: var(--bg1); }
-    .cs-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
-    .cs-name { font-weight: 600; font-size: 15px; color: var(--text); }
-    .cs-desc { font-size: 12.5px; color: var(--text2); line-height: 1.65; }
-    .cs-link { font-family: var(--mono); font-size: 10px; color: var(--text3); margin-top: 10px; display: inline-block; transition: color 0.2s; }
-    .cs-link:hover { color: var(--orange); }
-
-    .old-line {
-      margin-top: 26px;
-      padding: 16px 20px;
-      border: 1px dashed var(--rule2);
-      border-radius: 4px;
-      font-size: 12.5px;
-      color: var(--text3);
-      line-height: 1.7;
-    }
-    .old-line strong { color: var(--text2); font-weight: 500; }
-
-    .block-label {
-      font-family: var(--mono); font-size: 10px; color: var(--text3);
-      letter-spacing: 0.2em; text-transform: uppercase;
-      margin: 46px 0 18px; display: flex; align-items: center; gap: 14px;
-    }
-    .block-label::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
-
-    /* ═══════════════════════════════════════════
-       COMPÉTENCES
-    ═══════════════════════════════════════════ */
-    .skill-note {
-      font-size: 14px; color: var(--text2); font-family: var(--mono); line-height: 1.7;
-      margin-bottom: 40px; padding: 16px 20px;
-      border-left: 2px solid var(--orange); background: rgba(224,92,42,0.05); max-width: 720px;
-    }
-    .skill-note strong { color: var(--text); }
-    .skill-group { margin-bottom: 34px; }
-    .sg-title {
-      font-family: var(--serif); font-style: italic; font-weight: 700; font-size: 20px;
-      color: var(--text); margin-bottom: 16px; display: flex; align-items: center; gap: 12px;
-    }
-    .sg-title .lvl {
-      font-family: var(--mono); font-size: 8px; letter-spacing: 0.16em; text-transform: uppercase;
-      color: var(--orange); border: 1px solid rgba(224,92,42,0.3); padding: 3px 8px; border-radius: 2px; font-style: normal;
-    }
-    .sg-flow { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    .tag-main { background: rgba(224,92,42,0.12); color: var(--orange); border: 1px solid rgba(224,92,42,0.25); }
-    .tag-light { background: transparent; color: var(--text3); border: 1px solid var(--rule); }
-    .sg-note { font-size: 13px; color: var(--text2); line-height: 1.7; max-width: 640px; }
-    .sg-note strong { color: var(--text); font-weight: 600; }
-
-    /* ═══════════════════════════════════════════
-       MENUISERIE — univers bois (1er jet)
-    ═══════════════════════════════════════════ */
-    #tab-menuiserie::before {
-      content: '';
-      position: fixed; inset: 0; z-index: 0; pointer-events: none;
-      opacity: 0; transition: opacity 0.8s ease;
-      background:
-        repeating-linear-gradient(92deg, rgba(120,72,34,0.05) 0px, rgba(120,72,34,0.05) 2px, transparent 2px, transparent 7px),
-        radial-gradient(ellipse 60% 45% at 70% 12%, rgba(156,92,43,0.14), transparent 70%);
-    }
-    #tab-menuiserie.active::before { opacity: 1; }
-    #tab-menuiserie .eyebrow::before { background: var(--wood); }
-
-    .menu-position {
-      font-size: 14px; color: var(--text2); line-height: 1.8; max-width: 640px; margin-bottom: 20px;
-      font-style: italic; border-left: 2px solid var(--wood); padding-left: 18px;
-    }
-    .menu-intro { font-size: 15px; color: var(--text2); max-width: 620px; line-height: 1.85; margin-bottom: 48px; }
-    .menu-intro strong { color: var(--text); font-weight: 600; }
-
-    .tl { display: flex; flex-direction: column; }
-    .tl-group-label { font-family: var(--mono); font-size: 10px; color: var(--wood); letter-spacing: 0.2em; text-transform: uppercase; margin: 30px 0 6px; }
-    .tl-item { display: grid; grid-template-columns: 190px 1fr; gap: 36px; padding: 22px 0; border-bottom: 1px solid var(--rule); }
-    .tl-item:first-of-type { border-top: 1px solid var(--rule); }
-    .tl-date { font-family: var(--mono); font-size: 10px; color: var(--wood); letter-spacing: 0.08em; margin-bottom: 4px; }
-    .tl-where { font-family: var(--mono); font-size: 10px; color: var(--text3); letter-spacing: 0.04em; }
-    .tl-title { font-weight: 600; font-size: 15.5px; color: var(--text); margin-bottom: 5px; letter-spacing: -0.01em; }
-    .tl-desc { font-size: 13px; color: var(--text2); line-height: 1.65; }
-    .tl-title .mention { color: var(--wood); font-weight: 600; }
-
-    .wood-skills {
-      margin-top: 46px; padding: 30px 32px;
-      border: 1px solid var(--rule2); border-radius: 6px;
-      background: radial-gradient(ellipse 80% 60% at 15% 0%, rgba(156,92,43,0.08), transparent 70%), var(--bg1);
-    }
-    .ws-title { font-family: var(--serif); font-style: italic; font-weight: 700; font-size: 21px; color: var(--text); margin-bottom: 18px; }
-    .ws-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 30px; list-style: none; }
-    .ws-list li { font-size: 13px; color: var(--text2); line-height: 1.5; padding: 9px 0; border-bottom: 1px solid var(--rule); display: flex; gap: 12px; }
-    .ws-list li::before { content: '▪'; color: var(--wood); }
-
-    .bridge {
-      margin-top: 40px; padding: 30px 34px; border-radius: 6px; border: 1px solid var(--rule2);
-      background: linear-gradient(120deg, rgba(156,92,43,0.10), transparent 60%), var(--bg1);
-    }
-    .bridge-label { font-family: var(--mono); font-size: 10px; color: var(--wood); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 14px; }
-    .bridge p { font-size: 14.5px; color: var(--text2); line-height: 1.85; max-width: 660px; }
-    .bridge strong { color: var(--text); font-weight: 600; }
-
-    /* ═══════════════════════════════════════════
-       CONTACT
-    ═══════════════════════════════════════════ */
-    .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: start; }
-    .contact-headline {
-      font-family: var(--serif); font-style: italic; font-weight: 700;
-      font-size: 42px; line-height: 1.05; color: var(--text); letter-spacing: -0.025em; margin-bottom: 18px;
-    }
-    .contact-sub { font-size: 14px; color: var(--text2); line-height: 1.8; margin-bottom: 36px; max-width: 360px; }
-    .contact-link {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 16px 0; border-bottom: 1px solid var(--rule); color: var(--text2); transition: color 0.2s;
-    }
-    .contact-link:first-of-type { border-top: 1px solid var(--rule); }
-    .contact-link:hover { color: var(--text); }
-    .contact-link:hover .c-arrow { color: var(--orange); }
-    .c-label { font-family: var(--mono); font-size: 10px; color: var(--text3); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 3px; }
-    .c-val { font-size: 13px; }
-    .c-arrow { font-size: 16px; color: var(--text3); transition: color 0.2s; }
-
-    .pdf-card {
-      border: 1px solid var(--rule2); border-radius: 6px; padding: 38px;
-      display: flex; flex-direction: column; gap: 18px; background: var(--bg1); transition: border-color 0.25s;
-    }
-    .pdf-card:hover { border-color: var(--orange); }
-    .pdf-icon { font-size: 30px; }
-    .pdf-title { font-family: var(--serif); font-style: italic; font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
-    .pdf-desc { font-size: 13px; color: var(--text2); line-height: 1.6; }
-    .pdf-filename { font-family: var(--mono); font-size: 11px; color: var(--text3); padding: 8px 12px; background: var(--bg2); border-radius: 2px; letter-spacing: 0.05em; }
-
-    /* ═══════════════════════════════════════════
-       PROFIL (bas gauche) + panneau
-    ═══════════════════════════════════════════ */
-    .profile-fab {
-      position: fixed; left: 20px; bottom: 20px; z-index: 400;
-      display: flex; align-items: center; gap: 10px; padding: 8px 15px 8px 8px;
-      border-radius: 40px; background: var(--panel); border: 1px solid var(--rule2);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,0.25);
-      transition: transform 0.2s, border-color 0.2s;
-    }
-    .profile-fab:hover { transform: translateY(-2px); border-color: var(--orange); }
-    .pf-avatar {
-      width: 32px; height: 32px; border-radius: 50%; object-fit: cover;
-      border: 1px solid var(--rule2); background: var(--bg2);
-    }
-    .pf-txt { font-family: var(--mono); font-size: 10px; color: var(--text2); letter-spacing: 0.08em; line-height: 1.3; text-align: left; }
-    .pf-txt b { color: var(--text); font-weight: 500; display: block; }
-
-    .profile-overlay {
-      position: fixed; inset: 0; z-index: 500; background: rgba(0,0,0,0.5);
-      opacity: 0; pointer-events: none; transition: opacity 0.3s; backdrop-filter: blur(2px);
-    }
-    .profile-overlay.open { opacity: 1; pointer-events: auto; }
-    .profile-panel {
-      position: fixed; left: 20px; bottom: 20px; z-index: 501;
-      width: 350px; max-width: calc(100vw - 40px);
-      background: var(--bg1); border: 1px solid var(--rule2); border-radius: 12px; padding: 26px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
-      transform: translateY(20px) scale(0.96); opacity: 0; pointer-events: none;
-      transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), opacity 0.3s;
-    }
-    .profile-panel.open { transform: none; opacity: 1; pointer-events: auto; }
-    .pp-head { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
-    .pp-avatar { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 1px solid var(--rule2); background: var(--bg2); }
-    .pp-name { font-weight: 600; font-size: 16px; color: var(--text); }
-    .pp-role { font-family: var(--mono); font-size: 10px; color: var(--text2); letter-spacing: 0.05em; }
-    .pp-rows { display: flex; flex-direction: column; margin-bottom: 20px; }
-    .pp-row { display: flex; align-items: center; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid var(--rule); gap: 12px; }
-    .pp-row:first-child { border-top: 1px solid var(--rule); }
-    .pp-k { font-family: var(--mono); font-size: 9px; color: var(--text3); letter-spacing: 0.14em; text-transform: uppercase; }
-    .pp-v { font-size: 12.5px; color: var(--text2); text-align: right; }
-    .pp-v a:hover { color: var(--orange); }
-    .pp-close { position: absolute; top: 16px; right: 16px; background: none; border: none; color: var(--text3); font-size: 18px; cursor: pointer; transition: color 0.2s; }
-    .pp-close:hover { color: var(--orange); }
-
-    .coffee-motif {
-      font-family: var(--mono); font-size: 11px; color: var(--text2); letter-spacing: 0.03em;
-      text-align: center; margin-bottom: 12px;
-      display: flex; align-items: center; justify-content: center; gap: 2px; flex-wrap: wrap;
-    }
-    .coffee-btn { width: 100%; justify-content: center; }
-    .dh-logo { display: inline-flex; vertical-align: -3px; width: 16px; height: 16px; margin: 0 4px; }
-    .dh-logo img { width: 100%; height: 100%; object-fit: contain; border-radius: 3px; }
-
-    /* ═══════════════════════════════════════════
-       FOOTER
-    ═══════════════════════════════════════════ */
-    footer {
-      border-top: 1px solid var(--rule); padding: 26px var(--pad);
-      display: flex; justify-content: space-between; align-items: center;
-      font-family: var(--mono); font-size: 10px; color: var(--text3);
-      position: relative; z-index: 1; letter-spacing: 0.1em;
-      max-width: var(--maxw); margin: 0 auto; flex-wrap: wrap; gap: 10px;
-    }
-    footer a:hover { color: var(--orange); }
-
-    /* reveal */
-    .r { opacity: 0; transform: translateY(24px); transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1); }
-    .r.in { opacity: 1; transform: none; }
-    .r-d1 { transition-delay: 0.06s; } .r-d2 { transition-delay: 0.12s; }
-    .r-d3 { transition-delay: 0.18s; } .r-d4 { transition-delay: 0.24s; } .r-d5 { transition-delay: 0.30s; }
-
-    /* ═══════════════════════════════════════════
-       RESPONSIVE
-    ═══════════════════════════════════════════ */
-    @media (max-width: 860px) {
-      :root { --pad: 24px; }
-      nav { flex-direction: column; gap: 12px; padding: 12px 18px; align-items: stretch; }
-      .nav-id { text-align: center; }
-      .nav-right { justify-content: space-between; }
-      .tabs { overflow-x: auto; }
-      .section-inner { padding: 190px 24px 70px; }
-      .subproofs, .mini-grid, .ws-list, .contact-layout { grid-template-columns: 1fr; }
-      .tl-item { grid-template-columns: 1fr; gap: 6px; }
-      .quote-list { gap: 72px; }
-      .profile-fab .pf-txt { display: none; }
-    }
-
-    ::-webkit-scrollbar { width: 4px; }
-    ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: var(--rule2); border-radius: 2px; }
-    ::-webkit-scrollbar-thumb:hover { background: var(--orange); }
-  </style>
+  <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
@@ -828,10 +33,12 @@
       <li><button class="tab-btn" data-tab="menuiserie">Menuiserie</button></li>
       <li><button class="tab-btn" data-tab="contact">Contact</button></li>
     </ul>
-    <div class="theme-toggle" id="themeToggle" title="Jour / Nuit" role="switch" aria-label="Basculer jour / nuit">
-      <div class="tt-icons"><span>🌙</span><span>☀️</span></div>
-      <div class="tt-knob" id="ttKnob">🌙</div>
-    </div>
+    <a class="v2-link" href="v2/" title="Version 2 : plan d'atelier">v2 &#8599;</a>
+    <button class="theme-toggle" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Mode jour / nuit" title="Mode jour / nuit">
+      <svg class="tt-ico tt-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="tt-ico tt-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <span class="tt-knob" aria-hidden="true"></span>
+    </button>
   </div>
 </nav>
 
@@ -890,21 +97,42 @@
         projets gravitent autour d'elle.
       </p>
       <div class="flag-stats">
-        <div><span class="fstat-big">~290</span><span class="fstat-lbl">Membres</span></div>
+        <div><span class="fstat-big">~500</span><span class="fstat-lbl">Membres</span></div>
         <div><span class="fstat-big">1</span><span class="fstat-lbl">An d'activité</span></div>
         <div><span class="fstat-big">3</span><span class="fstat-lbl">Concours de dev</span></div>
         <div><span class="fstat-big">1</span><span class="fstat-lbl">Fondateur</span></div>
       </div>
       <p class="subproofs-title">Sous DevHub — des preuves techniques concrètes</p>
       <div class="subproofs">
-        <div class="subproof">
+        <a href="projets/devhub.html" class="subproof">
+          <p class="sp-name">Site DevHub (Django 5)</p>
+          <p class="sp-desc">Réécrit de PHP vers Django 5, bilingue FR/EN : connexion Discord, XP, shop et roadmap, articles, page de recrutement « For Hire », formulaire anti-bot, panel d'administration staff. Déployé en production derrière Gunicorn et Nginx.</p>
+          <span class="sp-link">Voir le projet →</span>
+        </a>
+        <a href="projets/devhub.html#bot" class="subproof">
           <p class="sp-name">Bot Discord DevHub</p>
-          <p class="sp-desc">Bot maison (discord.py) : rôles, animation d'événements, commandes custom. Détail soigné — une image de bienvenue générée pour chaque arrivant, avec une vague aléatoire et des couleurs tirées de son avatar, toujours différente.</p>
-        </div>
-        <a href="https://github.com/gricatan/char" target="_blank" rel="noopener" class="subproof">
-          <p class="sp-name">Battle Arena</p>
-          <p class="sp-desc">Serveur de jeu de tir multijoueur temps réel en API REST (FastAPI). Carte 100×100, physique continue à 60 FPS, endpoints join / move / shoot / state / stats. Les membres codent leurs bots-joueurs — a servi 3 fois de support à des concours.</p>
-          <span class="sp-link">github.com/gricatan/char →</span>
+          <p class="sp-desc">Bot modulaire (discord.py) : suggestions, tâches, sondages, giveaways, question du jour, XP. Permissions unifiées en MariaDB (par serveur, rôle ou membre), journaux centralisés, menu <code>/config</code> paginé. Détail soigné : une image de bienvenue générée pour chaque arrivant.</p>
+          <span class="sp-link">Voir le projet →</span>
+        </a>
+        <a href="projets/hebergement.html" class="subproof">
+          <p class="sp-name">Hébergement de bots Discord</p>
+          <p class="sp-desc">Plateforme pour héberger les bots des membres : panel Django, connexion OAuth2 Discord (PKCE), variables chiffrées (Fernet), conteneurs isolés par gVisor pilotés via mTLS, logs en direct, abonnement relié au site (HMAC), réseau restreint par plan.</p>
+          <span class="sp-link">Voir le projet →</span>
+        </a>
+        <a href="projets/devhub.html#deploiement" class="subproof">
+          <p class="sp-name">Déploiement automatique</p>
+          <p class="sp-desc">Déployeur maison sur le VPS : surveille <code>main</code> toutes les 2 minutes, valide sur une copie, sauvegarde, déploie, contrôle la santé (Discord, SQL, panel) et tente un retour arrière du code en cas d'échec.</p>
+          <span class="sp-link">Voir le projet →</span>
+        </a>
+        <a href="projets/algo-battle.html" class="subproof">
+          <p class="sp-name">algo-battle (ex Battle Arena)</p>
+          <p class="sp-desc">Arène de chars pilotés par programme : serveur temps réel en API REST (FastAPI), carte 100×100, physique à 60 FPS. Comptes, niveaux et stats reliés au bot Discord, et un plan d'hébergement dédié. A servi 3 fois de support à des concours.</p>
+          <span class="sp-link">Voir le projet →</span>
+        </a>
+        <a href="projets/devhub.html#collabot" class="subproof">
+          <p class="sp-name">CollaBot</p>
+          <p class="sp-desc">Bot Discord construit à plusieurs, pensé pour les débutants : apprendre Git, les pull requests et la relecture en contribuant. Projet public de l'organisation GitHub de la communauté.</p>
+          <span class="sp-link">Voir le projet →</span>
         </a>
         <a href="https://vitrine.devhub-community.fr/" target="_blank" rel="noopener" class="subproof">
           <p class="sp-name">Site vitrine « Artisans Dupont »</p>
@@ -912,18 +140,45 @@
           <span class="sp-link">vitrine.devhub-community.fr →</span>
         </a>
         <a href="https://devhub-community.fr/" target="_blank" rel="noopener" class="subproof">
-          <p class="sp-name">Site DevHub</p>
-          <p class="sp-desc">Site communautaire (PHP) : accueil, articles, showcase de projets membres, contact. La porte d'entrée publique de la communauté.</p>
+          <p class="sp-name">Voir le site en ligne</p>
+          <p class="sp-desc">La porte d'entrée publique de la communauté, en production.</p>
           <span class="sp-link">devhub-community.fr →</span>
         </a>
       </div>
     </div>
 
+    <p class="block-label">Projet technique — en production</p>
+    <a href="projets/eve-toolkit.html" class="proj-card r">
+      <div class="pc-top">
+        <p class="pc-name">EVE Toolkit</p>
+        <span class="pc-status st-client">En ligne</span>
+      </div>
+      <div class="pc-tags">
+        <span class="tag">Python</span><span class="tag">aiohttp</span>
+        <span class="tag">SQLite</span><span class="tag">API ESI (CCP)</span>
+        <span class="tag">OAuth2 / SSO</span><span class="tag">NumPy</span><span class="tag">Discord</span>
+      </div>
+      <p class="pc-desc">
+        Site d'outils pour le jeu EVE Online, <strong>branchés sur le personnage du joueur</strong> :
+        trajets de trading classés à l'<strong>ISK par heure réellement encaissable</strong>, meilleurs prix
+        d'achat et de vente, fits optimisés avec les compétences réelles, arbre de fabrication,
+        carte des kills et assistant IA. Un collecteur de fond lit <strong>plus d'1,5 million d'ordres
+        de marché</strong> en respectant le cache et les quotas de l'API.
+        Aussi : un <strong>annuaire de ~800 corporations</strong> qui recrutent (collecte des forums, traduction,
+        bot de recrutement Discord) et un panneau de corporation. Connexion officielle EVE SSO,
+        comptes multi-personnages, abonnements, administration, SEO, déploiement sur mon homelab.
+        Environ <strong>50 000 lignes de Python</strong> et 55 fichiers de tests, construit en un mois.
+      </p>
+      <div class="pc-links">
+        <span class="pc-link">Voir le projet →</span>
+      </div>
+    </a>
+
     <p class="block-label">Projet client — première commande</p>
-    <a href="https://upzy-league.duckdns.org/" target="_blank" rel="noopener" class="proj-card r">
+    <a href="projets/upzy-league.html" class="proj-card r">
       <div class="pc-top">
         <p class="pc-name">Upzy League</p>
-        <span class="pc-status st-client">Client · déployé</span>
+        <span class="pc-status st-wip">Client · archivé</span>
       </div>
       <div class="pc-tags">
         <span class="tag">Django</span><span class="tag">PostgreSQL</span>
@@ -936,11 +191,11 @@
         sections Tournois / Classements / Tickets, et un <strong>bot Discord</strong> associé.
         Le bot gère la communauté (bienvenue, modération, tickets <em>reliés à ceux du site</em>) et
         les <strong>scrims</strong> — de petits tournois pilotés directement sur le serveur — en faisant
-        le pont avec le site pour inscrire les membres. Un vrai client, un vrai déploiement, un cahier
-        des charges tenu.
+        le pont avec le site pour inscrire les membres. Cahier des charges tenu et projet livré ; plus en
+        service pour le client, il est conservé ici pour montrer le travail réalisé.
       </p>
       <div class="pc-links">
-        <span class="pc-link">upzy-league.duckdns.org →</span>
+        <span class="pc-link">Voir le projet →</span>
       </div>
     </a>
 
@@ -967,18 +222,6 @@
     </a>
 
     <div class="mini-grid">
-      <a href="https://app.devhub-community.fr/" target="_blank" rel="noopener" class="card-sm r">
-        <div class="cs-head">
-          <span class="cs-name">Codade</span>
-          <span class="pc-status st-wip">En développement</span>
-        </div>
-        <p class="cs-desc">
-          Plateforme (Next.js) de gestion d'équipe pour communautés de dev : salons chat/vocal, docs
-          collaboratifs, suivi d'activité, concours. Projet ambitieux encore en cours — but premier
-          pédagogique. On montre la vision, pas l'inachevé.
-        </p>
-        <span class="cs-link">app.devhub-community.fr →</span>
-      </a>
       <div class="card-sm r r-d1">
         <div class="cs-head"><span class="cs-name">Le double profil, assumé</span></div>
         <p class="cs-desc">
@@ -1000,36 +243,79 @@
 <section class="panel" id="tab-competences">
   <div class="section-inner">
     <p class="eyebrow r">Compétences</p>
-    <h2 class="section-headline r r-d1">Développeur <em>back</em><br>& automatisation.</h2>
+    <h2 class="section-headline r r-d1">Développeur <em>back</em><br>& infrastructure.</h2>
 
     <div class="skill-group r r-d2">
       <h3 class="sg-title">Python back &amp; automatisation <span class="lvl">Cœur</span></h3>
       <div class="sg-flow">
-        <span class="tag tag-main">Python</span><span class="tag tag-main">FastAPI</span>
-        <span class="tag tag-main">Django</span><span class="tag tag-main">discord.py</span>
-        <span class="tag">Algo &amp; POO</span><span class="tag">Asynchrone</span>
+        <span class="tag tag-main">Python</span><span class="tag tag-main">Django</span>
+        <span class="tag tag-main">FastAPI</span><span class="tag tag-main">aiohttp</span>
+        <span class="tag tag-main">discord.py</span><span class="tag">asyncio</span>
+        <span class="tag">Jinja</span><span class="tag">NumPy</span>
+        <span class="tag">unittest</span><span class="tag">i18n</span><span class="tag">Algo &amp; POO</span>
       </div>
-      <p class="sg-note">Bases solides (algo, POO, asynchrone), APIs &amp; services en production. Autres usages / notions : <strong>Tkinter, DearPyGui, NumPy</strong>…</p>
+      <p class="sg-note">Services asynchrones et APIs en production, moteurs de calcul sur de gros volumes de données. Notions : Tkinter, DearPyGui.</p>
     </div>
 
     <div class="skill-group r r-d3">
-      <h3 class="sg-title">Déploiement &amp; infra <span class="lvl">Utilisé en projet</span></h3>
+      <h3 class="sg-title">Infra, virtualisation &amp; déploiement <span class="lvl">Utilisé en projet</span></h3>
       <div class="sg-flow">
-        <span class="tag tag-main">Nginx</span><span class="tag">Ubuntu / VPS</span>
-        <span class="tag">Git</span><span class="tag">GitHub</span>
-        <span class="tag">PostgreSQL</span><span class="tag">Linux</span>
+        <span class="tag tag-main">Proxmox VE</span><span class="tag tag-main">LXC</span>
+        <span class="tag tag-main">Linux (Debian / Ubuntu)</span><span class="tag tag-main">Docker</span>
+        <span class="tag">VM (KVM)</span><span class="tag">gVisor</span>
+        <span class="tag">systemd</span><span class="tag">Caddy</span><span class="tag">Nginx</span>
+        <span class="tag">Gunicorn</span><span class="tag">TLS / Let's Encrypt</span>
+        <span class="tag">iptables</span><span class="tag">Bash</span>
       </div>
-      <p class="sg-note">Déploiement sur VPS perso : configuration Nginx, services, mise en production réelle.</p>
+      <p class="sg-note">Homelab Proxmox (conteneurs LXC et VM) et VPS : reverse proxy, services, isolation de code tiers, déploiement automatique avec contrôle de santé et retour arrière.</p>
+    </div>
+
+    <div class="skill-group r r-d3">
+      <h3 class="sg-title">Données <span class="lvl">Utilisé en projet</span></h3>
+      <div class="sg-flow">
+        <span class="tag tag-main">PostgreSQL</span><span class="tag tag-main">MariaDB</span>
+        <span class="tag tag-main">SQLite</span><span class="tag">SQL</span>
+        <span class="tag">Caches &amp; ETag</span><span class="tag">Migrations</span>
+      </div>
+      <p class="sg-note">Bases partagées entre un site et un bot, schémas par domaine, cache mémoire pour des millions de lignes.</p>
     </div>
 
     <div class="skill-group r r-d4">
-      <h3 class="sg-title">Front / web <span class="lvl">Assisté par IA</span></h3>
+      <h3 class="sg-title">Sécurité &amp; authentification <span class="lvl">Utilisé en projet</span></h3>
+      <div class="sg-flow">
+        <span class="tag tag-main">OAuth2 / PKCE</span><span class="tag tag-main">SSO (EVE, Discord)</span>
+        <span class="tag">mTLS</span><span class="tag">HMAC</span><span class="tag">CSRF</span>
+        <span class="tag">Chiffrement (Fernet)</span><span class="tag">Isolation de conteneurs</span>
+        <span class="tag">Échec fermé</span>
+      </div>
+      <p class="sg-note">Flux d'authentification, signatures entre services, secrets chiffrés au repos, exécution de code tiers sous contraintes.</p>
+    </div>
+
+    <div class="skill-group r r-d4">
+      <h3 class="sg-title">APIs &amp; intégrations <span class="lvl">Utilisé en projet</span></h3>
+      <div class="sg-flow">
+        <span class="tag tag-main">REST</span><span class="tag tag-main">API Discord</span>
+        <span class="tag tag-main">ESI (EVE Online)</span><span class="tag">Webhooks</span>
+        <span class="tag">Quotas &amp; rate limits</span><span class="tag">Flux temps réel</span>
+      </div>
+    </div>
+
+    <div class="skill-group r r-d4">
+      <h3 class="sg-title">Méthode <span class="lvl">Quotidien</span></h3>
+      <div class="sg-flow">
+        <span class="tag tag-main">Git / GitHub</span><span class="tag">Pull requests &amp; review</span>
+        <span class="tag">CI/CD maison</span><span class="tag">Documentation</span>
+        <span class="tag">Environnements prod / bêta</span>
+      </div>
+    </div>
+
+    <div class="skill-group r r-d4">
+      <h3 class="sg-title">Front / web <span class="lvl">En progression</span></h3>
       <div class="sg-flow">
         <span class="tag tag-light">HTML</span><span class="tag tag-light">CSS</span>
-        <span class="tag tag-light">Next.js</span><span class="tag tag-light">SQL (bases)</span>
-        <span class="tag tag-light">C / C++ (notions)</span>
+        <span class="tag tag-light">Next.js</span>
       </div>
-      <p class="sg-note">Un moyen de livrer, pas une expertise revendiquée. Le BTS SIO SLAM viendra <strong>consolider ces bases côté front</strong>.</p>
+      <p class="sg-note">Un moyen de livrer ; le BTS SIO SLAM viendra <strong>consolider ces bases côté front</strong>.</p>
     </div>
   </div>
 </section>
@@ -1195,6 +481,7 @@
   </a>
 </div>
 
+<script src="assets/theme.js"></script>
 <script>
 /* ═══════════ ONGLETS ═══════════ */
 (function () {
@@ -1225,62 +512,6 @@
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
   }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
   document.querySelectorAll('.r').forEach(el => io.observe(el));
-})();
-
-/* ═══════════ THÈME JOUR / NUIT ═══════════ */
-(function () {
-  const root = document.documentElement;
-  const toggle = document.getElementById('themeToggle');
-  const knob = document.getElementById('ttKnob');
-  function setTheme(theme) {
-    root.setAttribute('data-theme', theme);
-    knob.textContent = theme === 'day' ? '☀️' : '🌙';
-    try { localStorage.setItem('lg-theme', theme); } catch (e) {}
-  }
-  let saved = 'night';
-  try { saved = localStorage.getItem('lg-theme') || 'night'; } catch (e) {}
-  setTheme(saved);
-  toggle.addEventListener('click', () => {
-    setTheme(root.getAttribute('data-theme') === 'day' ? 'night' : 'day');
-  });
-})();
-
-/* ═══════════ ORBE — orbite continue + tour jour/nuit + parallaxe ═══════════ */
-(function () {
-  const wrap  = document.getElementById('orb-wrap');
-  const pivot = document.querySelector('.orb-pivot');
-  const orb   = document.getElementById('orb');
-  const root  = document.documentElement;
-  const NIGHT = 145, DAY = 12;
-  let base = NIGHT, tx = 0, ty = 0, x = 0, y = 0;
-  const t0 = performance.now();
-
-  document.addEventListener('mousemove', e => {
-    tx = (e.clientX / window.innerWidth - 0.5) * 40;
-    ty = (e.clientY / window.innerHeight - 0.5) * 28;
-  });
-
-  (function loop(now) {
-    // parallaxe souris (translation douce du calque)
-    x += (tx - x) * 0.06; y += (ty - y) * 0.06;
-    wrap.style.setProperty('--pmx', x.toFixed(1) + 'px');
-    wrap.style.setProperty('--pmy', y.toFixed(1) + 'px');
-
-    // le "tour" jour/nuit : on glisse vers la base du thème
-    const target = root.getAttribute('data-theme') === 'day' ? DAY : NIGHT;
-    base += (target - base) * 0.02;
-
-    // orbite lente continue : la lumière n'est jamais figée
-    const dt  = now - t0;
-    const rot = base + Math.sin(dt / 6000) * 20;      // ±20° sur ~38 s
-    pivot.style.transform = 'rotate(' + rot.toFixed(2) + 'deg)';
-
-    // contre-rotation + léger souffle
-    const scale = 1 + 0.05 * Math.sin(dt / 3200);
-    orb.style.transform = 'rotate(' + (-rot).toFixed(2) + 'deg) scale(' + scale.toFixed(3) + ')';
-
-    requestAnimationFrame(loop);
-  })(performance.now());
 })();
 
 /* ═══════════ PANNEAU PROFIL ═══════════ */
