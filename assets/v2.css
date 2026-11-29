@@ -124,3 +124,37 @@
   .panel { display: block !important; } body { background: #fff; color: #000; }
   .r { opacity: 1 !important; transform: none !important; }
 }
+
+/* ═══ TÉLÉPHONE : barre d'onglets en bas, mise en page compacte ═══ */
+@media (max-width: 860px) {
+  body { padding-bottom: 66px; }
+  nav { flex-direction: row !important; align-items: center !important; justify-content: space-between; gap: 10px; padding: 10px 14px !important;
+        backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--panel); }
+  .nav-id { text-align: left !important; font-size: 10px; letter-spacing: .04em; }
+  .nav-right { gap: 8px; justify-content: flex-end !important; }
+  .tabs {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 210; display: flex; gap: 2px; overflow: visible !important;
+    border-radius: 0; border: 0; border-top: 1px solid var(--rule2); padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    background: var(--panel); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  }
+  .tabs li { flex: 1; min-width: 0; }
+  .tab-btn { width: 100%; padding: 12px 0; font-size: 8.3px; letter-spacing: 0; text-align: center; border-radius: 2px; }
+  .section-inner { padding: 92px 22px 56px !important; }
+  .figs { grid-template-columns: 1fr 1fr; }
+  .fig { padding: 18px 16px 16px; border-bottom: 1px solid var(--rule); }
+  .fig:nth-child(odd) { border-right: 1px solid var(--rule); }
+  .fig:nth-child(even) { border-right: none; }
+  .fig:last-child { grid-column: span 2; border-right: none; border-bottom: none; }
+  .fig b { font-size: 28px; }
+  .pitch { font-size: 15.5px; }
+  .cta .btn { flex: 1 1 100%; justify-content: center; }
+  .pcard { padding: 22px 20px 20px; }
+  .pcard h3, .pcard.big h3 { font-size: 24px; }
+  .links a { flex: 1 1 auto; text-align: center; }
+  .profile-fab { bottom: 78px !important; left: 12px !important; }
+  .toast2 { bottom: 84px; }
+  .avail { font-size: 10px; letter-spacing: .06em; }
+  .mailrow { flex-wrap: wrap; }
+  .pdf-card { padding: 26px 22px; }
+  footer { padding-bottom: 80px; }
+}
