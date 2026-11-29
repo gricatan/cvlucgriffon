@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="night">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hébergement de bots Discord — Luc Griffon</title>
+  <meta name="description" content="Plateforme d'hébergement de bots Discord : panel Django, OAuth2 PKCE, secrets chiffrés, conteneurs isolés par gVisor, abonnement relié au site.">
+  <meta name="theme-color" content="#100f0d">
+  <script>(function(){try{var t=localStorage.getItem('lg-theme');if(t!=='day'&&t!=='night')t=matchMedia('(prefers-color-scheme: light)').matches?'day':'night';document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,300..500&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/project.css">
+</head>
+<body>
+<div class="orb-trail"></div>
+<div id="orb-wrap"><div class="orb-pivot"><div class="orb-arm"><div id="orb"></div></div></div></div>
+
+<nav class="pj-nav">
+  <a class="pj-back" href="../index.html#realisations">&larr; Réalisations</a>
+  <span class="nav-id"><strong>Luc Griffon</strong> — Hébergement de bots</span>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Mode jour / nuit" title="Mode jour / nuit">
+      <svg class="tt-ico tt-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="tt-ico tt-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <span class="tt-knob" aria-hidden="true"></span>
+    </button>
+  </div>
+</nav>
+
+<main class="pj">
+<header>
+<p class="pj-kicker r in">Plateforme · Infrastructure · Code privé</p>
+<h1 class="pj-title r in r-d1">Hébergement<br><em>de bots</em></h1>
+<p class="pj-lead r in r-d2">Plateforme pour <strong>héberger les bots Discord des membres</strong> : panel web, worker isolé qui exécute du code tiers, abonnement relié au site (XP et shop). La question de fond : exécuter un code qu'on n'a pas écrit sans lui donner autre chose que ce dont un bot a besoin.</p>
+<div class="pj-tags r in r-d2"><span class="tag">Python</span><span class="tag">Django 5.2</span><span class="tag">OAuth2 · PKCE</span><span class="tag">Proxmox</span><span class="tag">Docker</span><span class="tag">gVisor</span><span class="tag">mTLS</span><span class="tag">Caddy</span><span class="tag">iptables</span></div>
+<div class="pj-actions r in r-d3"><a class="btn btn-outline" href="devhub.html#deploiement">Écosystème DevHub</a><a class="btn btn-outline" href="algo-battle.html">algo-battle</a></div>
+<div class="pj-stats r in r-d3"><div class="pj-stat"><b>mTLS</b><span>Panel → worker</span></div><div class="pj-stat"><b>HMAC</b><span>Lien avec le site</span></div><div class="pj-stat"><b>2</b><span>Profils réseau</span></div></div>
+</header>
+<section class="pj-sec r">
+<h2 class="pj-h2"><i>01</i>Architecture</h2>
+<figure class="pj-fig"><svg viewBox="0 0 800 372" role="img" aria-label="Architecture de la plateforme d'hébergement de bots"><title>Architecture de la plateforme d'hébergement de bots</title><defs><marker id="ahh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect class="dg-mint" x="330" y="24" width="160" height="56" rx="5"/><text class="dg-t" x="410.0" y="43.0" text-anchor="middle" dominant-baseline="central">Site DevHub</text><text class="dg-s" x="410.0" y="63.0" text-anchor="middle" dominant-baseline="central">XP · shop · plan</text><line class="dg-line mint" x1="410" y1="82" x2="410" y2="138" marker-end="url(#ahh)" marker-start="url(#ahh)"/><text class="dg-l" x="422" y="114" text-anchor="start">HMAC-SHA256</text><rect class="dg-box" x="20" y="140" width="120" height="56" rx="5"/><text class="dg-t" x="80.0" y="159.0" text-anchor="middle" dominant-baseline="central">Membre</text><text class="dg-s" x="80.0" y="179.0" text-anchor="middle" dominant-baseline="central">navigateur</text><rect class="dg-wood" x="180" y="140" width="120" height="56" rx="5"/><text class="dg-t" x="240.0" y="159.0" text-anchor="middle" dominant-baseline="central">Caddy</text><text class="dg-s" x="240.0" y="179.0" text-anchor="middle" dominant-baseline="central">TLS · HSTS</text><rect class="dg-wood" x="330" y="140" width="160" height="56" rx="5"/><text class="dg-t" x="410.0" y="159.0" text-anchor="middle" dominant-baseline="central">Panel Django</text><text class="dg-s" x="410.0" y="179.0" text-anchor="middle" dominant-baseline="central">OAuth2 · PKCE</text><rect class="dg-wood" x="540" y="140" width="170" height="56" rx="5"/><text class="dg-t" x="625.0" y="159.0" text-anchor="middle" dominant-baseline="central">Agent du worker</text><text class="dg-s" x="625.0" y="179.0" text-anchor="middle" dominant-baseline="central">mTLS</text><line class="dg-line " x1="142" y1="168" x2="178" y2="168" marker-end="url(#ahh)"/><line class="dg-line " x1="302" y1="168" x2="328" y2="168" marker-end="url(#ahh)"/><line class="dg-line " x1="492" y1="168" x2="538" y2="168" marker-end="url(#ahh)"/><rect class="dg-wrap" x="520" y="228" width="260" height="120" rx="14"/><text class="dg-l" x="538" y="340" text-anchor="start">DOCKER · GVISOR (RUNSC)</text><rect class="dg-box" x="534" y="262" width="112" height="56" rx="5"/><text class="dg-t" x="590.0" y="281.0" text-anchor="middle" dominant-baseline="central">Bot du membre</text><text class="dg-s" x="590.0" y="301.0" text-anchor="middle" dominant-baseline="central">réseau libre</text><rect class="dg-box" x="654" y="262" width="112" height="56" rx="5"/><text class="dg-t" x="710.0" y="281.0" text-anchor="middle" dominant-baseline="central">Bot algo-battle</text><text class="dg-s" x="710.0" y="301.0" text-anchor="middle" dominant-baseline="central">réseau restreint</text><line class="dg-line " x1="600" y1="198" x2="590" y2="260" marker-end="url(#ahh)"/><line class="dg-line " x1="650" y1="198" x2="710" y2="260" marker-end="url(#ahh)"/><rect class="dg-wrap" x="20" y="228" width="480" height="110" rx="14"/><text class="dg-l" x="38" y="250">PANEL · SÉCURITÉ</text><rect class="dg-box" x="36" y="262" width="140" height="56" rx="5"/><text class="dg-t" x="106.0" y="281.0" text-anchor="middle" dominant-baseline="central">Secrets chiffrés</text><text class="dg-s" x="106.0" y="301.0" text-anchor="middle" dominant-baseline="central">Fernet · AES</text><rect class="dg-box" x="186" y="262" width="140" height="56" rx="5"/><text class="dg-t" x="256.0" y="281.0" text-anchor="middle" dominant-baseline="central">Logs en direct</text><text class="dg-s" x="256.0" y="301.0" text-anchor="middle" dominant-baseline="central">ANSI retirés</text><rect class="dg-box" x="336" y="262" width="150" height="56" rx="5"/><text class="dg-t" x="411.0" y="281.0" text-anchor="middle" dominant-baseline="central">Rôles staff</text><text class="dg-s" x="411.0" y="301.0" text-anchor="middle" dominant-baseline="central">accès direct</text></svg><figcaption>Reverse proxy, panel authentifié par Discord, abonnement vérifié auprès du site (HMAC), puis worker qui lance chaque bot dans un conteneur isolé.</figcaption></figure>
+</section>
+<section class="pj-sec r">
+<h2 class="pj-h2"><i>02</i>Choix de sécurité</h2>
+<div class="pj-grid"><div class="pj-card"><h3><span class="ic">1</span>Abonnement « fail-closed »</h3><p>Le panel interroge le site pour connaître le plan (HMAC-SHA256). Site injoignable : réponse « non », rien ne démarre.</p></div><div class="pj-card"><h3><span class="ic">2</span>Secrets au repos</h3><p>Variables d'environnement chiffrées (Fernet) ; logs temps réel assainis (séquences ANSI retirées).</p></div><div class="pj-card"><h3><span class="ic">3</span>Isolation</h3><p>Un conteneur par bot sous gVisor (<code>runsc</code>) dans une VM dédiée ; agent mTLS pour le cycle de vie Docker. Réseau privé inaccessible : seuls l'API et la passerelle Discord (443) passent.</p></div><div class="pj-card"><h3><span class="ic">4</span>OAuth2 Discord</h3><p>Flux PKCE avec protection anti-rejeu ; rôles staff détectés automatiquement.</p></div></div>
+</section>
+<section class="pj-sec r">
+<h2 class="pj-h2"><i>03</i>Un profil réseau par plan</h2>
+<p class="pj-intro">Le shop vend un plan pour héberger un bot <strong>algo-battle</strong>. Ouvert avant l'hébergement de bots Discord, il aurait servi à héberger n'importe quel bot : d'où un profil restreint.</p>
+<ul class="pj-bul"><li>Le panel choisit le profil selon le plan et le transmet au worker.</li><li>Réseau Docker dédié, <strong>sans DNS</strong>, deux noms écrits en dur ; <code>iptables</code> (<code>DOCKER-USER</code>) refuse tout sauf le TCP 443 vers le site, règles reposées au démarrage par un service.</li><li>L'installation des dépendances se fait avec internet ; seul le bot en marche est restreint.</li><li>Un membre qui a aussi un plan Discord garde le réseau libre (le site renvoie son plan le plus généreux).</li></ul>
+</section>
+
+
+<div class="pj-pager">
+  <a href="eve-toolkit.html"><small>&larr; Précédent</small><b>EVE Toolkit</b></a>
+  <a class="next" href="algo-battle.html"><small>Suivant &rarr;</small><b>algo-battle</b></a>
+</div>
+</main>
+
+<footer>
+  <span>Luc Griffon · 2026</span>
+  <span><a href="../index.html#contact">Contact</a> · <a href="https://github.com/gricatan" target="_blank" rel="noopener">GitHub</a></span>
+</footer>
+
+<script src="../assets/theme.js"></script>
+<script>
+(function () {
+  var els = document.querySelectorAll('.r');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+</body>
+</html>

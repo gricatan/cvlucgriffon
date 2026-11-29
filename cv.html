@@ -5,215 +5,147 @@
 <title>CV — Luc Griffon</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#1b1b1a;
-    --mut:#6c6a66;
-    --soft:#9a9893;
-    --rule:#dcdad5;
-    --accent:#b0472a;
-    --serif:'Fraunces',Georgia,serif;
-    --sans:'Inter',Arial,sans-serif;
+    --navy:#2a2c6b;
+    --orange:#f2853b;
+    --brown:#6b4511;
+    --beige:#e5dfd3;
+    --ink:#2c2e66;
+    --sans:'Montserrat',Arial,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0;}
   @page{ size:A4; margin:0; }
   html,body{ background:#fff; }
-  body{ font-family:var(--sans); color:var(--ink); font-size:10px; line-height:1.45;
+  body{ font-family:var(--sans); color:var(--ink); font-size:11.3px; line-height:1.5;
         -webkit-font-smoothing:antialiased; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   a{ color:inherit; text-decoration:none; }
 
-  .page{ width:210mm; min-height:297mm; padding:12mm 14mm 10mm; margin:0 auto; background:#fff;
-         display:flex; flex-direction:column; }
+  .page{ width:210mm; height:297mm; margin:0 auto; background:#fff; padding:9mm 9mm 8mm;
+         display:grid; grid-template-columns:64mm 1fr; gap:0 9mm; overflow:hidden; }
+  .left,.right{ min-width:0; }
 
-  /* ── En-tête ── */
-  .head{ border-bottom:2px solid var(--ink); padding-bottom:9px; margin-bottom:12px; }
-  .eyebrow{ font-size:8.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--accent); font-weight:600; margin-bottom:7px; }
-  .name{ font-family:var(--serif); font-weight:600; font-size:33px; line-height:1; letter-spacing:-.01em; }
-  .role{ margin-top:5px; font-size:11px; color:var(--mut); font-weight:500; }
+  /* ── colonne gauche ── */
+  .photo{ width:50mm; height:50mm; margin:0 auto 6mm; border-radius:8mm; overflow:hidden; background:#ddd; }
+  .photo img{ width:100%; height:100%; object-fit:cover; object-position:50% 38%; display:block; }
+  .name{ text-align:center; font-weight:800; font-size:27.6px; letter-spacing:.01em; color:var(--navy); line-height:1.05; }
+  .roles{ text-align:center; margin:5px 0 8px; font-weight:700; font-size:12.7px; line-height:1.4; color:var(--orange); }
+  .contact{ background:var(--beige); border-radius:7mm; padding:5mm 4mm; text-align:center; font-size:10.7px; line-height:1.75; margin-bottom:6mm; }
+  .contact b{ font-weight:600; }
 
-  /* ── Corps 2 colonnes ── */
-  .body{ display:grid; grid-template-columns:56mm 1fr; gap:0 11mm; flex:1; }
-  .col-left{ border-right:1px solid var(--rule); padding-right:10mm; }
-  .col-right{ min-width:0; }
+  .pill{ background:var(--brown); color:#fff; font-weight:600; font-size:12.7px; letter-spacing:.02em; text-align:center; text-transform:uppercase;
+         border-radius:4.5mm; padding:2.4mm 4mm; margin-bottom:4mm; line-height:1.25; }
+  .blk{ margin-bottom:8mm; }
+  .blk h4{ font-size:11.5px; font-weight:800; letter-spacing:.02em; margin-bottom:3px; text-transform:uppercase; }
+  .blk p{ font-size:10.8px; line-height:1.55; margin-bottom:3px; }
+  .blk .old{ color:#6a6c9c; font-size:10.0px; }
+  ul.dots{ list-style:none; }
+  ul.dots li{ position:relative; padding-left:11px; margin-bottom:2.4px; line-height:1.5; }
+  ul.dots li::before{ content:''; position:absolute; left:2px; top:.6em; width:3.4px; height:3.4px; border-radius:50%; background:var(--navy); }
 
-  .sec{ margin-bottom:11px; }
-  .sec-t{ font-size:9px; letter-spacing:.16em; text-transform:uppercase; font-weight:700; color:var(--ink);
-          padding-bottom:3px; margin-bottom:7px; border-bottom:1px solid var(--rule);
-          display:flex; align-items:baseline; gap:7px; }
-  .sec-t .n{ font-family:var(--serif); font-weight:600; color:var(--accent); font-size:11px; }
+  /* ── colonne droite ── */
+  .techs{ display:grid; grid-template-columns:1.05fr 1fr 1.15fr; gap:0 6px; margin-bottom:8mm; }
+  .techs h5{ font-size:11.3px; font-weight:700; color:var(--orange); margin-bottom:4px; }
+  .techs ul{ list-style:none; }
+  .techs li{ position:relative; padding-left:10px; margin-bottom:1.8px; font-size:10.8px; line-height:1.4; }
+  .techs li::before{ content:''; position:absolute; left:1px; top:.55em; width:3.2px; height:3.2px; border-radius:50%; background:var(--navy); }
 
-  .kv{ display:block; margin-bottom:6px; color:inherit; }
-  .kv .k{ display:block; font-size:7.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--soft); margin-bottom:1px; }
-  .kv .v{ display:block; font-size:9.5px; word-break:break-word; }
-  a.kv .v{ color:var(--ink); }
+  .proj{ margin-bottom:7mm; }
+  .proj h3{ font-size:12.7px; font-weight:700; color:var(--orange); line-height:1.3; }
+  .proj .sub{ font-size:11.3px; font-weight:500; color:var(--orange); margin-bottom:3.2px; }
+  .proj ul{ list-style:none; }
+  .proj li{ position:relative; padding-left:11px; margin-bottom:2.8px; font-size:10.9px; line-height:1.52; }
+  .proj li::before{ content:''; position:absolute; left:2px; top:.62em; width:3.4px; height:3.4px; border-radius:50%; background:var(--navy); }
 
-  .stack-grp{ margin-bottom:7px; }
-  .stack-grp .lab{ font-size:7.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--soft); margin-bottom:3px; }
-  .chips{ display:flex; flex-wrap:wrap; gap:4px; }
-  .chip{ font-size:8.5px; border:1px solid var(--rule); border-radius:2px; padding:2px 6px; background:#faf9f7; }
-  .chip.main{ border-color:var(--accent); color:var(--accent); }
-
-  .profil{ font-size:10px; line-height:1.55; color:#2c2b29; }
-  .profil strong{ font-weight:600; color:var(--ink); }
-
-  /* intro d'une section projet */
-  .lead{ font-size:9.5px; color:#2c2b29; line-height:1.5; margin-bottom:6px; }
-  .lead strong{ color:var(--ink); font-weight:600; }
-
-  /* lignes de projets / sous-preuves */
-  .ln{ display:grid; grid-template-columns:1fr auto; gap:4px 10px; align-items:baseline; padding:4px 0; }
-  .ln + .ln{ border-top:1px solid var(--rule); }
-  .ln .t{ font-size:9.5px; color:#3a3936; line-height:1.4; }
-  .ln .t b{ font-weight:600; color:var(--ink); }
-  .ln .t .rl{ color:var(--mut); }
-  .ln .lnk{ font-size:7.5px; color:var(--accent); white-space:nowrap; }
-  .ln .lnk::after{ content:' ↗'; }
-  .old{ font-size:8.5px; color:var(--soft); margin-top:5px; }
-  .old b{ color:var(--mut); font-weight:600; }
-
-  /* timeline */
-  .tl-row{ display:grid; grid-template-columns:33mm 1fr; gap:6mm; padding:4px 0; }
-  .tl-row + .tl-row{ border-top:1px solid var(--rule); }
-  .tl-when{ font-size:8px; letter-spacing:.04em; color:var(--mut); text-transform:uppercase; padding-top:1px; }
-  .tl-what .t{ font-size:10px; font-weight:600; }
-  .tl-what .w{ font-size:8.5px; color:var(--mut); }
-  .tl-what .t .mb{ color:var(--accent); }
-
-  .foot{ margin-top:auto; padding-top:7px; border-top:1px solid var(--rule);
-         font-size:8px; color:var(--soft); display:flex; flex-wrap:wrap; gap:3px 14px; }
+  .form b{ font-weight:700; }
+  .form p{ font-size:11.3px; line-height:1.55; margin-bottom:5px; }
+  .form .w{ color:#5d5f90; font-size:10.6px; }
 </style>
 </head>
 <body>
 <div class="page">
 
-  <header class="head">
-    <p class="eyebrow">Alternance BTS SIO SLAM · Octobre 2026</p>
-    <h1 class="name">Luc Griffon</h1>
-    <p class="role">Développeur back &amp; automatisation · Fondateur DevHub · Menuisier BM</p>
-  </header>
+  <!-- ─────────── GAUCHE ─────────── -->
+  <aside class="left">
+    <div class="photo"><img src="assets/pp.jpg" alt="Luc Griffon"></div>
+    <h1 class="name">LUC GRIFFON</h1>
+    <p class="roles">Développeur Python<br>back &amp; infrastructure<br>Alternance BTS SIO SLAM<br>Disponible dès que possible</p>
 
-  <div class="body">
+    <div class="contact">
+      19 ans · Gleizé 69400<br>
+      Tél : 06.01.20.55.16<br>
+      Mail : griffonluc7@gmail.com<br>
+      LinkedIn : linkedin.com/in/luc-griffon<br>
+      GitHub : github.com/gricatan<br>
+      Portfolio : gricatan.github.io/cvlucgriffon<br>
+      EVE Toolkit : eve-toolkit.com<br>
+      DevHub : devhub-community.fr
+    </div>
 
-    <!-- ─────────── GAUCHE ─────────── -->
-    <aside class="col-left">
+    <div class="pill">Autres projets</div>
+    <div class="blk">
+      <p><b>Upzy League</b> (2026, client) — site de ligue esport Django/PostgreSQL + bot Discord, tickets reliés, scrims. Livré, archivé.</p>
+      <p><b>Artisans Dupont</b> (2025) — site vitrine exemple pour le démarchage BTP.</p>
+      <p><b>Droit de l'apprentissage</b> — révision en répétition espacée, ~113 questions.</p>
+      <p class="old">Anciens : kodoku (transfert de fichiers), entretien (assistant d'entretien, speech-to-text).</p>
+    </div>
 
-      <section class="sec">
-        <p class="sec-t">Contact</p>
-        <a class="kv" href="mailto:griffonluc7@gmail.com"><span class="k">Email</span><span class="v">griffonluc7@gmail.com</span></a>
-        <a class="kv" href="tel:+33601205516"><span class="k">Téléphone</span><span class="v">06 01 20 55 16</span></a>
-        <div class="kv"><span class="k">Localisation</span><span class="v">Gleizé, Auvergne-Rhône-Alpes</span></div>
-        <div class="kv"><span class="k">Âge</span><span class="v">19 ans</span></div>
-        <div class="kv"><span class="k">Disponible</span><span class="v">Octobre 2026</span></div>
-        <div class="kv"><span class="k">Poste actuel</span><span class="v">Menuisier BM — Atelier Michel Liard</span></div>
-      </section>
+    <div class="pill">Centres d'intérêt</div>
+    <ul class="dots blk">
+      <li>Sport : cyclisme</li>
+      <li>Club d'échecs</li>
+    </ul>
+  </aside>
 
-      <section class="sec">
-        <p class="sec-t">Liens</p>
-        <a class="kv" href="https://gricatan.github.io/cvlucgriffon/"><span class="k">Portfolio</span><span class="v">gricatan.github.io/cvlucgriffon</span></a>
-        <a class="kv" href="https://github.com/gricatan"><span class="k">GitHub</span><span class="v">github.com/gricatan</span></a>
-        <a class="kv" href="https://www.linkedin.com/in/luc-griffon"><span class="k">LinkedIn</span><span class="v">linkedin.com/in/luc-griffon</span></a>
-        <a class="kv" href="https://devhub-community.fr/"><span class="k">Communauté</span><span class="v">devhub-community.fr</span></a>
-      </section>
+  <!-- ─────────── DROITE ─────────── -->
+  <main class="right">
 
-      <section class="sec">
-        <p class="sec-t">Stack &amp; outils</p>
-        <div class="stack-grp">
-          <p class="lab">Principal</p>
-          <div class="chips"><span class="chip main">Python</span></div>
-        </div>
-        <div class="stack-grp">
-          <p class="lab">Frameworks &amp; libs</p>
-          <div class="chips"><span class="chip">FastAPI</span><span class="chip">Django</span><span class="chip">discord.py</span></div>
-        </div>
-        <div class="stack-grp">
-          <p class="lab">Infra &amp; déploiement</p>
-          <div class="chips"><span class="chip">Git / GitHub</span><span class="chip">Nginx</span><span class="chip">VPS Linux</span><span class="chip">PostgreSQL</span></div>
-        </div>
-      </section>
+    <div class="pill">Technologies · Compétences informatiques</div>
+    <div class="techs">
+      <div><h5>Langages &amp; données</h5><ul><li>Python</li><li>SQL</li><li>PostgreSQL</li><li>MariaDB</li><li>SQLite</li><li>Bash</li></ul></div>
+      <div><h5>Frameworks &amp; outils</h5><ul><li>Django</li><li>FastAPI</li><li>aiohttp</li><li>discord.py</li><li>Git / GitHub</li></ul></div>
+      <div><h5>Infrastructure</h5><ul><li>Proxmox VE (LXC, VM)</li><li>Linux (Debian / Ubuntu)</li><li>Docker, gVisor</li><li>Caddy, Nginx, systemd</li><li>OAuth2, mTLS, HMAC</li></ul></div>
+    </div>
 
-    </aside>
+    <div class="pill">Expérience développement</div>
 
-    <!-- ─────────── DROITE ─────────── -->
-    <main class="col-right">
+    <section class="proj">
+      <h3>EVE Toolkit — outils de calcul en ligne</h3>
+      <p class="sub">Projet personnel · eve-toolkit.com · 2026 (en ligne)</p>
+      <ul>
+        <li>Trading classé à l'<b>ISK/heure réellement encaissable</b> : collecteur de 1,58 M d'ordres de marché sous quotas d'API (ETag, échéance par région) et moteurs de profondeur de carnet, de soute, de liquidité et de temps de trajet.</li>
+        <li>Python / aiohttp / SQLite / NumPy, ≈ 52 000 lignes et 55 fichiers de tests ; SSO EVE sécurisé (state anti-CSRF), annuaire de ~800 corporations, assistant IA branché sur les mêmes outils.</li>
+      </ul>
+    </section>
 
-      <section class="sec">
-        <p class="sec-t"><span class="n">01</span> Profil</p>
-        <p class="profil">
-          Autodidacte en développement et menuisier en formation — deux métiers où la complexité me passionne.
-          Positionné en <strong>développement back &amp; automatisation</strong>, avec pour objectif de créer des
-          solutions concrètes pour les <strong>PME du bâtiment</strong>, en m'appuyant sur mon expérience du terrain.
-        </p>
-      </section>
+    <section class="proj">
+      <h3>DevHub Community — plateforme communautaire</h3>
+      <p class="sub">Fondateur et administrateur · ~500 membres · 2025–2026</p>
+      <ul>
+        <li>Site <b>Django 5</b> bilingue (espace membre Discord, XP, shop, recrutement, panel d'administration) et bot Discord modulaire en discord.py, permissions en MariaDB.</li>
+        <li><b>Hébergement de bots</b> : code tiers isolé (Docker / gVisor), agent mTLS, abonnement fail-closed signé HMAC.</li>
+        <li>algo-battle : serveur de jeu FastAPI à 60 FPS, support de 3 concours de la communauté.</li>
+      </ul>
+    </section>
 
-      <section class="sec">
-        <p class="sec-t"><span class="n">02</span> DevHub Community <span style="font-weight:400;color:var(--soft);font-size:8px;letter-spacing:.1em;">— projet phare</span></p>
-        <p class="lead"><strong>devhub-community.fr · ~290 membres</strong> — serveur Discord de développement, fondé et animé avec mon équipe de modération. Événements réguliers (code en live, concours).</p>
-        <div class="ln">
-          <span class="t"><b>Bot Discord DevHub</b> <span class="rl">· discord.py</span> — rôles, événements, image de bienvenue générée par membre</span>
-        </div>
-        <div class="ln">
-          <span class="t"><b>Battle Arena</b> <span class="rl">· FastAPI</span> — serveur de jeu multijoueur temps réel, support de 3 concours</span>
-          <a class="lnk" href="https://github.com/gricatan/char">github.com/gricatan/char</a>
-        </div>
-        <div class="ln">
-          <span class="t"><b>Site vitrine « Artisans Dupont »</b> — template de site artisan, exemple de démarchage</span>
-          <a class="lnk" href="https://vitrine.devhub-community.fr/">vitrine.devhub-community.fr</a>
-        </div>
-        <div class="ln">
-          <span class="t"><b>Site DevHub</b> <span class="rl">· PHP</span> — accueil, articles, showcase des projets membres</span>
-          <a class="lnk" href="https://devhub-community.fr/">devhub-community.fr</a>
-        </div>
-      </section>
+    <section class="proj">
+      <h3>Administration système et déploiement</h3>
+      <p class="sub">Homelab Proxmox et VPS · depuis 2025</p>
+      <ul>
+        <li>Conteneurs LXC et VM sous Linux, reverse proxy Caddy / Nginx, TLS, services systemd, réseau restreint par iptables.</li>
+        <li><b>Déploiement automatique</b> : validation sur copie, sauvegarde, contrôle de santé, retour arrière ; branche <i>main</i> = production, bêta séparée.</li>
+        <li>Travail en équipe : branches courtes, revue par pull requests, documentation d'exploitation.</li>
+      </ul>
+    </section>
 
-      <section class="sec">
-        <p class="sec-t"><span class="n">03</span> Autres projets</p>
-        <div class="ln">
-          <span class="t"><b>Upzy League</b> <span class="rl">· Client · Django · PostgreSQL</span> — site de ligue esport + bot Discord (auth Discord, tournois, tickets, scrims)</span>
-          <a class="lnk" href="https://upzy-league.duckdns.org/">upzy-league.duckdns.org</a>
-        </div>
-        <div class="ln">
-          <span class="t"><b>Révision du droit de l'apprentissage</b> — outil de révision (répétition espacée, ~113 questions) pour le Brevet de Maîtrise</span>
-          <a class="lnk" href="https://maitre-dapprentissage-bm.page.gd/">maitre-dapprentissage-bm.page.gd</a>
-        </div>
-        <div class="ln">
-          <span class="t"><b>Codade</b> <span class="rl">· Next.js · en cours</span> — plateforme de gestion d'équipe pour communautés de dev</span>
-          <a class="lnk" href="https://app.devhub-community.fr/">app.devhub-community.fr</a>
-        </div>
-        <p class="old">Anciens : <b>kodoku</b> (transfert de fichiers, VPS/Nginx) · <b>entretien</b> (transcription audio + conseils IA, Mistral).</p>
-      </section>
+    <div class="pill">Formations et diplômes</div>
+    <div class="form">
+      <p><b>BTS SIO option SLAM</b> — visé, en alternance, dès que possible<br><span class="w">Solutions logicielles et applications métiers</span></p>
+      <p><b>Menuisier agenceur — 5 ans d'atelier</b><br><span class="w">CAP (mention TB) · Bac Pro TMA (mention Bien) · Brevet de Maîtrise en cours, CMA Lyon</span></p>
+    </div>
 
-      <section class="sec">
-        <p class="sec-t"><span class="n">04</span> Expérience &amp; formation</p>
-        <div class="tl-row">
-          <p class="tl-when">Sept 2025 → en cours</p>
-          <div class="tl-what"><p class="t">Menuisier apprenti — BM Menuiserie</p><p class="w">Atelier Michel Liard · Quincieux &nbsp;—&nbsp; CMA Lyon (2025 → 2027)</p></div>
-        </div>
-        <div class="tl-row">
-          <p class="tl-when">Sept 2024 → août 2025</p>
-          <div class="tl-what"><p class="t">Menuisier apprenti — Bac Pro TMA</p><p class="w">Canet Menuiserie · Misérieux</p></div>
-        </div>
-        <div class="tl-row">
-          <p class="tl-when">2022 → 2025</p>
-          <div class="tl-what"><p class="t">Bac Pro Technicien menuisier agenceur — <span class="mb">Mention Bien</span></p><p class="w">Lycée George Sand</p></div>
-        </div>
-        <div class="tl-row">
-          <p class="tl-when">2022 → 2024</p>
-          <div class="tl-what"><p class="t">CAP Menuisier Fabricant</p><p class="w">Lycée Philibert Vrau</p></div>
-        </div>
-      </section>
-
-    </main>
-  </div>
-
-  <footer class="foot">
-    <a href="mailto:griffonluc7@gmail.com">griffonluc7@gmail.com</a>
-    <a href="tel:+33601205516">06 01 20 55 16</a>
-    <a href="https://github.com/gricatan">github.com/gricatan</a>
-    <a href="https://devhub-community.fr/">devhub-community.fr</a>
-    <a href="https://www.linkedin.com/in/luc-griffon">linkedin.com/in/luc-griffon</a>
-  </footer>
-
+  </main>
 </div>
 </body>
 </html>
